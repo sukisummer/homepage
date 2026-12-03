@@ -1,0 +1,129 @@
+/* 所有内容在一页内顺序展开：封面、漫画简介、影片与创作主题。 */
+html { scroll-behavior: smooth; }
+.landing-page { background: #f8f8f3; color: #171816; }
+.landing-page a { color: inherit; text-decoration: none; }
+.landing-page ::selection { color: #fff; background: #171816; }
+.landing-main { margin-right: 78px; }
+
+/* 开场故事名：先淡入，停留片刻，再淡出露出完整封面和标题。 */
+.opening-title { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: #f8f8f3; pointer-events: none; animation: title-out .9s 2.2s ease both; }
+.opening-title p { margin: 0; padding: 30px; font-family: 'Bangers', Arial, sans-serif; font-size: 96px; line-height: .98; text-align: center; animation: title-in .85s ease both; }
+@keyframes title-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes title-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+.skip-intro .opening-title { display: none; }
+
+/* 右侧只是装饰文字，没有菜单，也不能点击。 */
+.page-rail { position: fixed; z-index: 12; top: 0; right: 0; bottom: 0; width: 78px; border-left: 1px solid #171816; background: #f8f8f3; display: flex; flex-direction: column; align-items: center; padding: 30px 0; }
+.rail-wordmark { margin: auto 0; writing-mode: vertical-rl; font-family: 'Bangers', Arial, sans-serif; font-size: 26px; letter-spacing: 1px; }
+.rail-scroll { writing-mode: vertical-rl; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.rail-scroll:after { content: ''; display: inline-block; height: 52px; border-left: 1px solid; margin-top: 20px; }
+
+/* 封面是主页唯一的阅读入口；右侧的说明只是普通文字。 */
+.cover-hero { display: flex; align-items: center; gap: 6%; padding: 42px 5% 64px; min-height: 100vh; border-bottom: 1px solid #171816; }
+.cover-entry { display: block; width: 53%; flex-shrink: 0; border: 2px solid #171816; background: white; animation: cover-in 1.2s 2.2s ease both; }
+.cover-entry img { width: 100%; height: auto; }
+.cover-entry:focus-visible { outline-offset: 7px; }
+.hero-copy { position: relative; width: 41%; padding: 25px 0 55px; animation: copy-in 1.2s 2.35s ease both; }
+.hero-fragment { width: 61%; height: 90px; border: 2px solid #171816; margin: 0 0 42px auto; overflow: hidden; transform: rotate(2deg); background: white; }
+.hero-fragment img { width: 100%; height: 100%; object-fit: cover; object-position: center 47%; }
+.hero-copy h1 { font-family: 'Bangers', Arial, sans-serif; font-size: 64px; font-weight: 400; line-height: .98; letter-spacing: .3px; margin: 0 0 25px; }
+.hero-copy h1 span { display: block; }
+.hero-author { font-size: 14px; margin: 0 0 30px; }
+.hero-author span { margin-left: 8px; font-size: 17px; }
+.hero-reading-note { margin: 0; font-size: 14px; color: #51534e; }
+.print-corner { position: absolute; bottom: 0; right: 0; width: 22px; height: 22px; border-right: 1px solid #17181670; border-bottom: 1px solid #17181670; }
+@keyframes cover-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes copy-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.skip-intro .cover-entry, .skip-intro .hero-copy { animation-delay: 0s; }
+
+/* 漫画的简介放在封面下方，屏幕较宽时分成两栏。 */
+.comic-summary { padding: 70px 7% 75px; }
+.home-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.home-section-heading h2 { font-family: 'Bangers', Arial, sans-serif; font-size: 58px; font-weight: 400; margin: 0; }
+.home-section-heading > span { font-size: 14px; white-space: nowrap; }
+.summary-columns { display: flex; align-items: flex-start; gap: 7%; margin-top: 25px; }
+.summary-columns p { flex: 1; min-width: 0; margin: 0; font-size: 17px; line-height: 1.85; color: #383a35; }
+
+/* 视频默认暂停；视频的故事介绍直接放在播放器下面。 */
+.home-film { padding: 75px 7% 75px; border-top: 1px solid #171816; scroll-margin-top: 30px; }
+.home-film-frame { margin-top: 30px; border: 2px solid #171816; background: #171816; }
+.home-film-frame video { display: block; width: 100%; max-height: none; aspect-ratio: 16 / 9; }
+.film-summary { margin-top: 35px; }
+.home-content-note { font-size: 13px; line-height: 1.6; margin-top: 24px; margin-bottom: 0; color: #51534e; }
+
+/* 最后直接展开 idea：原画、个人与战争、人物关系、开放的问题。 */
+.home-idea { padding: 75px 7% 95px; border-top: 1px solid #171816; scroll-margin-top: 30px; }
+.idea-opening { display: flex; align-items: flex-start; gap: 8%; }
+.about-fragment { width: 41%; height: 315px; overflow: hidden; border: 2px solid #171816; background: white; }
+.about-fragment img { width: 100%; height: 100%; object-fit: cover; object-position: center 39%; }
+.home-idea-copy { width: 51%; }
+.home-idea-copy h2 { font-family: 'Bangers', Arial, sans-serif; font-size: 45px; font-weight: 400; line-height: 1.06; margin: 0 0 26px; }
+.home-idea p, .idea-relationships dd { font-size: 16px; line-height: 1.85; color: #383a35; }
+.home-idea-copy p { margin: 0 0 20px; }
+.idea-details { display: flex; align-items: flex-start; gap: 8%; margin-top: 60px; padding-top: 35px; border-top: 1px solid #17181650; }
+.idea-connections, .idea-question { width: 46%; }
+.idea-details h3 { font-size: 20px; line-height: 1.4; font-weight: 600; margin: 0 0 25px; }
+.idea-relationships { margin: 0; }
+.idea-relationships > div + div { margin-top: 25px; }
+.idea-relationships dt { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.idea-relationships dd { margin: 0; }
+.idea-question p { margin: 0 0 25px; }
+.landing-footer { padding: 25px 7%; border-top: 1px solid #171816; display: flex; justify-content: space-between; align-items: center; gap: 25px; font-size: 13px; }
+.landing-footer > span:last-child { max-width: 60%; font-size: 12px; text-align: right; line-height: 1.6; }
+
+/* 图片、标题、段落各自慢慢淡入并向上移动，不需要点击。 */
+.motion-ready .reveal { opacity: 0; transform: translateY(32px); transition: opacity .95s ease, transform .95s ease; }
+.motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* 老师教过的媒体查询：手机把分栏改为上下排列。 */
+@media screen and (min-width: 1500px) {
+  .hero-copy h1 { font-size: 86px; }
+  .hero-fragment { height: 120px; margin-bottom: 60px; }
+  .cover-hero { gap: 7%; padding-left: 7%; padding-right: 7%; }
+  .cover-entry { width: 52%; }
+  .hero-copy { width: 41%; }
+}
+@media screen and (max-width: 1050px) and (min-width: 761px) {
+  .cover-hero { gap: 5%; padding: 35px 4% 50px; }
+  .hero-copy { width: 42%; }
+  .hero-copy h1 { font-size: 48px; }
+  .hero-fragment { height: 70px; margin-bottom: 25px; }
+}
+@media screen and (max-width: 760px) {
+  .landing-main { margin-right: 0; padding-top: 61px; }
+  .page-rail { width: 100%; height: 61px; bottom: auto; border-left: 0; border-bottom: 1px solid #171816; padding: 0 25px; flex-direction: row; justify-content: flex-start; }
+  .rail-wordmark { writing-mode: horizontal-tb; margin: 0; font-size: 25px; }
+  .rail-scroll { display: none; }
+  .opening-title p { font-size: 58px; padding: 24px; }
+  .cover-hero { min-height: auto; flex-direction: column; gap: 0; padding: 25px 25px 48px; }
+  .cover-entry { width: 100%; }
+  .hero-copy { width: 100%; padding: 35px 0 15px; }
+  .hero-fragment { display: none; }
+  .hero-copy h1 { font-size: 48px; line-height: 1.02; margin-bottom: 18px; }
+  .hero-copy h1 span { display: inline; }
+  .hero-author { margin-bottom: 20px; }
+  .comic-summary { padding: 45px 25px; }
+  .home-section-heading h2 { font-size: 39px; }
+  .home-section-heading > span { font-size: 12px; }
+  .summary-columns { flex-direction: column; gap: 20px; margin-top: 20px; }
+  .summary-columns p { font-size: 16px; }
+  .home-film { padding: 48px 25px; scroll-margin-top: 85px; }
+  .home-film-frame { margin-top: 25px; }
+  .film-summary { margin-top: 25px; }
+  .home-idea { padding: 48px 25px 55px; scroll-margin-top: 85px; }
+  .idea-opening { flex-direction: column; gap: 30px; }
+  .about-fragment { width: 100%; height: 235px; }
+  .home-idea-copy { width: 100%; }
+  .home-idea-copy h2 { font-size: 38px; }
+  .idea-details { flex-direction: column; gap: 35px; margin-top: 30px; padding-top: 30px; }
+  .idea-connections, .idea-question { width: 100%; }
+  .idea-details h3 { font-size: 19px; }
+  .landing-footer { padding: 18px 25px; }
+}
+/* 尊重减少动态效果的系统设置，内容保持可见。 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .opening-title { display: none; }
+  .cover-entry, .hero-copy { animation: none; }
+  .motion-ready .reveal { opacity: 1; transform: none; transition: none; }
+}

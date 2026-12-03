@@ -1,3 +1,121 @@
-body{
-    background-color: rgba(16, 131, 131, 0.352);
+/* ===== 白色首页，不影响各个作业自己的样式 ===== */
+* { box-sizing: border-box; }
+body { margin: 0; background: white; color: #39352f; font-family: Arial, Helvetica, sans-serif; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid #87634a; outline-offset: 8px; }
+.page { position: relative; min-height: 100vh; }
+
+/* ===== 箱子：统一使用 300 × 240 的坐标绘制 =====
+   开口四个角：(28,68)、(218,96)、(270,66)、(80,38)。
+   正面、侧面从这些角竖直向下延伸 118px，保证公共边完全重合。
+   clip-path 里的每一对数字，就是这张小画布上的一个顶点。 */
+.box-wrap { position: absolute; top: 50vh; left: 50%; transform: translate(-50%, -50%); width: 320px; text-align: center; z-index: 2; }
+.small-title { font: italic 20px Georgia, serif; margin: 0 0 15px; color: #7d776e; }
+.box-button { display: block; width: 300px; height: 240px; margin: 0 auto; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.box-drawing { display: block; position: relative; width: 300px; height: 240px; transition: transform .25s; }
+.box-button:hover .box-drawing { transform: translateY(-3px); }
+.box-inside, .box-front, .box-side, .box-lid, .box-tape { position: absolute; inset: 0; width: 300px; height: 240px; }
+.box-inside { background: #76543c; clip-path: polygon(28px 68px, 218px 96px, 270px 66px, 80px 38px); }
+.box-front { background: #d6b186; clip-path: polygon(28px 68px, 218px 96px, 218px 214px, 28px 186px); z-index: 2; }
+.box-side { background: #b78d62; clip-path: polygon(218px 96px, 270px 66px, 270px 184px, 218px 214px); z-index: 2; }
+.box-lid { transition: clip-path .45s ease; }
+.lid-back { background: #d6b48c; clip-path: polygon(80px 38px, 270px 66px, 244px 81px, 54px 53px); z-index: 1; }
+.lid-front { background: #e6c7a1; clip-path: polygon(28px 68px, 218px 96px, 244px 81px, 54px 53px); z-index: 3; }
+.box-tape { background: #bd9365; opacity: .65; clip-path: polygon(49px 56px, 239px 84px, 249px 78px, 59px 50px); z-index: 4; transition: opacity .2s; }
+.box-sticker { position: absolute; top: 133px; left: 62px; width: 123px; padding: 9px 8px; background: #f5ead5; font: italic 15px Georgia, serif; transform: rotate(8deg); z-index: 5; }
+.box-sticker span { display: block; font: 5px Arial, sans-serif; letter-spacing: 1px; margin-top: 5px; }
+/* 点击后两片盖子沿固定边缘展开；重置时重新合拢。 */
+.box-button.is-open .lid-back { clip-path: polygon(80px 38px, 270px 66px, 280px 39px, 90px 11px); }
+.box-button.is-open .lid-front { clip-path: polygon(28px 68px, 218px 96px, 200px 134px, 10px 106px); }
+.box-button.is-open .box-tape { opacity: 0; }
+.box-hint { margin: 8px 0 0; font-size: 12px; letter-spacing: .3px; }
+
+/* ===== 独立物件：没有卡片背景、外框、内边距或卡片阴影 ===== */
+.projects { position: relative; width: 100%; height: 100vh; min-height: 800px; pointer-events: none; }
+.project-object { display: none; position: absolute; padding: 0; border: 0; background: transparent; color: inherit; text-decoration: none; pointer-events: auto; cursor: grab; z-index: 3; }
+.project-object:active { cursor: grabbing; }
+.object-visual { display: block; position: relative; width: 100%; height: 100%; user-select: none; }
+/* 缩放动画放在内层，不干扰外层的飞出和拖动。 */
+.project-object.out .object-visual { animation: unpack .65s ease-out both; }
+@keyframes unpack { from { transform: scale(.3); } to { transform: scale(1); } }
+.object-label { position: absolute; left: 50%; bottom: -28px; transform: translateX(-50%); font: 12px Georgia, serif; white-space: nowrap; color: #8b8276; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.project-object:hover .object-label, .project-object:focus-visible .object-label { opacity: 1; }
+.object-bed { left: 8%; top: 8%; width: 330px; height: 205px; rotate: -5deg; }
+.object-passion { left: 70%; top: 10%; width: 130px; height: 185px; rotate: 7deg; }
+.object-variation { left: 7%; top: 47%; width: 130px; height: 185px; rotate: -7deg; }
+.object-journal { left: 82%; top: 43%; width: 125px; height: 174px; rotate: 8deg; }
+.object-squid { left: 24%; top: 70%; width: 170px; height: 212px; rotate: 4deg; }
+.object-smallfry { left: 70%; top: 75%; width: 140px; height: 128px; rotate: -6deg; }
+/* 新的 Final 入口：小幅漫画封面放在箱子上方，沿用物件飞出和拖动。 */
+.object-final { left: 46%; top: 3%; width: 115px; height: 154px; rotate: -4deg; }
+/* 两张 The Last of Us 海报按原图比例显示，contain 保留整张图，不裁掉标题。 */
+.loose-photo { object-fit: contain; }
+/* 床、日记本和小鲑鱼只加载图片；contain 保持图片比例，不把图拉变形。 */
+.object-image { object-fit: contain; }
+/* 日记本的书签延伸到封面下方，因此图片按自身比例显示完整书签。 */
+.journal-image { height: auto; }
+
+/* ===== 黄鱿鱼：沿用 Structure 原来的轮廓，按百分比缩小 ===== */
+.squid-crown { position: absolute; left: 8%; top: 2%; width: 84%; height: 45%; background: #e9e329; z-index: 2; clip-path: polygon(50% 0%, 55% 2%, 62% 8%, 70% 16%, 78% 26%, 85% 37%, 91% 49%, 96% 62%, 99% 75%, 100% 83%, 99% 89%, 96% 92%, 82% 95%, 75% 100%, 25% 100%, 18% 95%, 4% 92%, 1% 89%, 0% 83%, 1% 75%, 4% 62%, 9% 49%, 15% 37%, 22% 26%, 30% 16%, 38% 8%, 45% 2%); }
+.squid-body { position: absolute; left: 27%; top: 34%; width: 46%; height: 29%; background: #e9e329; border-radius: 28% 28% 24% 24%; z-index: 2; }
+.squid-fringe { display: flex; position: absolute; left: 25%; top: 55%; width: 50%; height: 12%; z-index: 3; }
+.squid-fringe span { flex: 1; background: #e9e329; border-radius: 15% 15% 48% 48%; transform: rotate(-7deg); }
+.squid-fringe span:nth-child(2), .squid-fringe span:nth-child(3) { height: 88%; }
+.squid-fringe span:nth-child(3), .squid-fringe span:nth-child(4) { transform: rotate(7deg); }
+.squid-mask { display: flex; position: absolute; left: 28%; top: 33%; width: 44%; height: 18%; gap: 3%; padding: 4% 2% 2%; border-radius: 36% 36% 30% 30%; background: #202127; z-index: 4; }
+.squid-eye { position: relative; flex: 1; background: #fcfbf4; border-radius: 36% 36% 38% 38%; }
+.squid-eye-left { transform: rotate(7deg); }
+.squid-eye-right { transform: rotate(-7deg); }
+.squid-pupil { position: absolute; left: 27%; top: -5%; width: 56%; height: 69%; background: #202127; border: 2px solid #33343b; border-radius: 45%; }
+.squid-brow { position: absolute; left: 29%; top: 26%; width: 42%; height: 12%; background: #e9e329; border-radius: 0 0 50% 50%; z-index: 5; }
+.squid-tentacle { position: absolute; top: 59%; width: 20%; height: 36%; border-radius: 26% 26% 48% 48%; background: #ded824; z-index: 1; }
+.tentacle-left { left: 22%; transform: rotate(15deg); }
+.tentacle-right { right: 22%; transform: rotate(-15deg); }
+.squid-tentacle i { position: absolute; width: 21%; height: 11%; border-radius: 50%; background: #9b98a3; }
+.squid-tentacle i:nth-child(1) { left: 16%; top: 48%; }
+.squid-tentacle i:nth-child(2) { right: 14%; top: 46%; }
+.squid-tentacle i:nth-child(3) { left: 38%; top: 62%; width: 25%; height: 14%; }
+.squid-tentacle i:nth-child(4) { left: 7%; top: 65%; }
+.squid-tentacle i:nth-child(5) { right: 6%; top: 66%; }
+.squid-tentacle i:nth-child(6) { left: 18%; top: 80%; }
+.squid-tentacle i:nth-child(7) { right: 20%; top: 83%; }
+
+/* ===== 页脚、重置和计数 ===== */
+.page-footer { position: fixed; bottom: 24px; left: 4%; width: 92%; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #a49d92; font-size: 10px; z-index: 10; pointer-events: none; }
+.page-footer p { margin: 0; }
+.reset-button { border: 0; border-bottom: 1px solid #d5cfc5; padding: 3px 0; background: white; color: #82796d; cursor: pointer; pointer-events: auto; font-size: 11px; }
+.reset-button[hidden] { display: none; }
+.status { margin-right: auto !important; }
+.no-script-links { position: relative; padding: 30px; display: flex; flex-wrap: wrap; gap: 20px; z-index: 5; }
+
+/* 窄一点的电脑屏幕：调整位置，大床仍比箱子宽。 */
+@media screen and (max-width: 1000px) {
+    .object-bed { left: 5%; top: 7%; width: 310px; height: 193px; }
+    .object-passion { left: 69%; }
+    .object-variation { left: 4%; width: 130px; height: 185px; }
+    .object-journal { left: 81%; width: 112px; height: 156px; }
+    .object-squid { left: 22%; top: 69%; }
+    .object-smallfry { left: 69%; }
+}
+
+/* 手机：物件排在箱子下方，大床单独占一行，没有卡片底板。 */
+@media screen and (max-width: 600px) {
+    .projects { min-height: 100vh; }
+    .has-items .projects { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; justify-content: center; column-gap: 28px; row-gap: 65px; padding: 82vh 16px 120px; height: auto; }
+    .project-object { position: relative; left: auto; top: auto; rotate: 0deg; flex-shrink: 0; }
+    .object-bed { width: 310px; max-width: 100%; height: 193px; }
+    .object-passion, .object-variation { width: 120px; height: 170px; }
+    .object-journal { width: 112px; height: 156px; }
+    .object-squid { width: 170px; height: 212px; }
+    .object-smallfry { width: 140px; height: 128px; }
+    .object-final { width: 115px; height: 154px; }
+    .object-label { opacity: 1; font-size: 11px; }
+    .box-wrap { top: 47vh; }
+    .page-footer { bottom: 18px; background: #ffffffed; padding: 8px 0; }
+    .footer-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .box-drawing, .box-lid, .box-tape { transition: none; }
+    .project-object.out .object-visual { animation: none; }
 }

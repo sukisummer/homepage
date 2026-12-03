@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Then, Let’s Save the World with the Pen! — An original comic and animated short by 何青栩.">
+  <title>Then, Let’s Save the World with the Pen!</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="landing.css">
+  <script src="vendor/jquery.min.js" defer></script>
+  <script src="landing.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body class="landing-page">
+  <!-- 开场：先显示作品名，再通过 CSS 动画淡出，露出封面。不挡住点击。 -->
+  <div class="opening-title" aria-hidden="true">
+    <p>Then, Let’s<br>Save the World<br>with the Pen!</p>
+  </div>
+
+  <!-- 右侧只保留装饰文字，不再放菜单和跳转按钮。 -->
+  <aside class="page-rail" aria-hidden="true">
+    <span class="rail-wordmark">With the Pen!</span>
+    <span class="rail-scroll">Scroll down</span>
+  </aside>
+
+  <main id="top" class="landing-main">
+    <!-- 左边是最后一张漫画，完整显示原图；点击在当前页面展开翻页阅读器。 -->
+    <section class="cover-hero" aria-labelledby="story-title">
+      <a class="cover-entry open-comic" href="#comic" aria-label="Open the comic">
+        <img src="images/page-12.jpg" alt="Comic cover: a character holding a pen" width="2250" height="3000" fetchpriority="high">
+      </a>
+      <div class="hero-copy">
+        <!-- 小幅分格直接使用自己的原画，CSS 只改变显示窗口，不改图片。 -->
+        <div class="hero-fragment" aria-hidden="true"><img src="images/page-01.jpg" alt="" width="2250" height="3000"></div>
+        <h1 id="story-title"><span>Then, Let’s</span> <span>Save the</span> <span>World with</span> <span>the Pen!</span></h1>
+        <p class="hero-author">By <span lang="zh-Hans">何青栩</span></p>
+        <p class="hero-reading-note">Click the cover to read.</p>
+        <span class="print-corner" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- 漫画介绍直接放在漫画下面，标题和段落随滚动淡入。 -->
+    <section class="comic-summary" id="story" aria-labelledby="comic-summary-title">
+      <div class="home-section-heading reveal">
+        <h2 id="comic-summary-title">The comic</h2><span>12 pages</span>
+      </div>
+      <div class="summary-columns">
+        <p class="reveal">The comic follows a group of students in a band who are suddenly attacked by a mysterious figure. They fight back with a guitar.</p>
+        <p class="reveal">Through exaggerated action and dialogue between the characters, the comic tells the story of this unexpected confrontation.</p>
+      </div>
+    </section>
+
+    <!-- 滚动到这里后，标题、简介、视频会分别慢慢出现。视频由观众点击播放。 -->
+    <section class="home-film" id="film" aria-labelledby="film-title">
+      <div class="home-section-heading reveal">
+        <h2 id="film-title">The animation</h2>
+        <span>2 min 45 sec</span>
+      </div>
+      <div class="home-film-frame reveal">
+        <video controls playsinline preload="metadata" poster="images/film-poster.jpg" aria-label="Watch the animated short">
+          <source src="house.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="house.mp4">Open the film.</a>
+        </video>
+      </div>
+      <!-- 视频的故事说明放在播放器下方，不再要求点击 About。 -->
+      <div class="summary-columns film-summary">
+        <p class="reveal">The animation turns to the mysterious figure’s past. War has taken everything from him. As he lies dying after a suicide attempt, his life flashes before him.</p>
+        <p class="reveal">The person who appears as an attacker in the comic becomes the central figure of the animation, as we look back at his life through fragments of memory.</p>
+      </div>
+      <p class="home-content-note reveal">Content note: war, violence, and suicide themes.</p>
+    </section>
+
+    <!-- 最后一段直接展开创作主题、人物关系和未得到答案的问题。 -->
+    <section class="home-idea" id="idea" aria-labelledby="about-question">
+      <div class="idea-opening">
+        <div class="about-fragment reveal" aria-hidden="true"><img src="images/page-01.jpg" alt="" width="2250" height="3000" loading="lazy"></div>
+        <div class="home-idea-copy">
+          <h2 class="reveal" id="about-question">What can comics<br>and art still do?</h2>
+          <p class="reveal">This narrative project combines a comic and an animated short. It explores the relationship between the individual, war, and the act of creating.</p>
+          <p class="reveal">Through this project, I want to think about individuals in war, and the past, dreams, and losses that a person carries.</p>
+        </div>
+      </div>
+      <div class="idea-details">
+        <section class="idea-connections" aria-labelledby="people-title">
+          <h3 class="reveal" id="people-title">The people behind the characters</h3>
+          <dl class="idea-relationships">
+            <div class="reveal"><dt>The band members</dt><dd>The students who seem to exist independently in the comic are actually characters drawn by the mysterious figure. They are based on his own friends.</dd></div>
+            <div class="reveal"><dt>The mysterious figure</dt><dd>He is both the creator of these characters and their attacker in the comic. The animation explores his life, his losses, and his memories.</dd></div>
+            <div class="reveal"><dt>His friends</dt><dd>They are the models for the characters he draws. Through them, the comic’s world connects to his personal relationships and past.</dd></div>
+          </dl>
+        </section>
+        <section class="idea-question" aria-labelledby="question-title">
+          <h3 class="reveal" id="question-title">An open question</h3>
+          <p class="reveal">When war changes or destroys a person’s life, what can comics and art still do? What can they preserve, and what is beyond their power to change?</p>
+          <p class="reveal">The project does not offer a definite answer. For me, the title’s wish to “save the world with the pen” exists alongside this unanswered question.</p>
+        </section>
+      </div>
+    </section>
+    <footer class="landing-footer"><span lang="zh-Hans">何青栩</span><span>Then, Let’s Save the World with the Pen!</span></footer>
+  </main>
+
+  <!-- 阅读器在当前页内展开。关闭后回到原来位置，不跳去另一个界面。 -->
+  <dialog class="comic-reader" id="comic-reader" aria-label="Comic reader">
+    <header class="reader-toolbar"><span>Read the comic</span><button class="reader-close" id="close-reader" aria-label="Close the comic">Close <span aria-hidden="true">×</span></button></header>
+    <div class="reader-scroll"><!-- 12 页都直接写在 HTML 中，不再在翻页时拼接新的图片地址。 -->
+    <section class="reader-view" id="reader-view" aria-label="Comic reader">
+      <div class="reader-heading"><span>Click a page to enlarge</span></div>
+      <div class="book-wrap">
+        <div class="book" id="book">
+          <div class="page left-page" id="page-1" data-page="0">
+            <div class="page-surface">
+              <button class="page-artwork" aria-label="Enlarge comic page 1"><img src="images/page-01.jpg" alt="Comic page 1" fetchpriority="high"></button>
+              <!-- 第一页的 4 个隐藏按钮：百分比位置会跟着漫画缩放，不改原图。 -->
+              <button class="character-hotspot hotspot-spiky" data-character="spiky" aria-label="查看右上方短发人物介绍" aria-expanded="false"></button>
+              <button class="character-hotspot hotspot-long" data-character="long" aria-label="查看右侧长发人物介绍" aria-expanded="false"></button>
+              <button class="character-hotspot hotspot-short" data-character="short" aria-label="查看中间左侧浅色短发人物介绍" aria-expanded="false"></button>
+              <button class="character-hotspot hotspot-black" data-character="black" aria-label="查看中间黑发人物介绍" aria-expanded="false"></button>
+              <!-- 介绍暂时留空；以后在 character-copy 里添加文字。 -->
+              <section class="character-card" role="region" aria-label="人物介绍" hidden>
+                <button class="close-character" aria-label="关闭人物介绍">×</button>
+                <div class="character-copy" data-character="spiky" hidden></div>
+                <div class="character-copy" data-character="long" hidden></div>
+                <div class="character-copy" data-character="short" hidden></div>
+                <div class="character-copy" data-character="black" hidden></div>
+              </section>
+            </div>
+            <span class="page-number">01</span>
+          </div>
+          <button class="page right-page" id="page-2" data-page="1" aria-label="Enlarge comic page 2"><img src="images/page-02.jpg" alt="Comic page 2" fetchpriority="high"><span class="page-number">02</span></button>
+          <button class="page" id="page-3" data-page="2" aria-label="Enlarge comic page 3"><img src="images/page-03.jpg" alt="Comic page 3"><span class="page-number">03</span></button>
+          <button class="page" id="page-4" data-page="3" aria-label="Enlarge comic page 4"><img src="images/page-04.jpg" alt="Comic page 4"><span class="page-number">04</span></button>
+          <button class="page" id="page-5" data-page="4" aria-label="Enlarge comic page 5"><img src="images/page-05.jpg" alt="Comic page 5"><span class="page-number">05</span></button>
+          <button class="page" id="page-6" data-page="5" aria-label="Enlarge comic page 6"><img src="images/page-06.jpg" alt="Comic page 6"><span class="page-number">06</span></button>
+          <button class="page" id="page-7" data-page="6" aria-label="Enlarge comic page 7"><img src="images/page-07.jpg" alt="Comic page 7"><span class="page-number">07</span></button>
+          <button class="page" id="page-8" data-page="7" aria-label="Enlarge comic page 8"><img src="images/page-08.jpg" alt="Comic page 8"><span class="page-number">08</span></button>
+          <button class="page" id="page-9" data-page="8" aria-label="Enlarge comic page 9"><img src="images/page-09.jpg" alt="Comic page 9"><span class="page-number">09</span></button>
+          <button class="page" id="page-10" data-page="9" aria-label="Enlarge comic page 10"><img src="images/page-10.jpg" alt="Comic page 10"><span class="page-number">10</span></button>
+          <button class="page" id="page-11" data-page="10" aria-label="Enlarge comic page 11"><img src="images/page-11.jpg" alt="Comic page 11"><span class="page-number">11</span></button>
+          <button class="page" id="page-12" data-page="11" aria-label="Enlarge comic page 12"><img src="images/page-12.jpg" alt="Comic page 12"><span class="page-number">12</span></button>
+          <!-- 翻页用的临时纸张：正反面使用已加载漫画的副本。 -->
+          <div class="turn-leaf" id="turn-leaf" aria-hidden="true" hidden><div class="leaf-front"></div><div class="leaf-back"></div></div>
+        </div>
+      </div>
+      <div class="reader-controls">
+        <button class="text-button" id="previous">Previous</button>
+        <p id="page-status" role="status" aria-live="polite">01–02 / 12</p>
+        <button class="text-button" id="next">Next page</button>
+      </div>
+      <div class="reading-progress" aria-hidden="true"><span id="progress-fill"></span></div>
+      <p class="reader-hint">Use the left and right arrow keys to turn the pages.</p>
+    </section></div>
+  </dialog>
+  <!-- 放大窗口叠在阅读器上方，关闭放大后继续原来的阅读。 -->
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="Enlarged comic page"><div class="zoom-toolbar"><span id="zoom-title">Page 01</span><span>Scroll to explore</span><button id="close-zoom" class="light-button">Close</button></div><div class="zoom-scroll"></div></dialog>
+</body>
+</html>

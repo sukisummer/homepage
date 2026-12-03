@@ -1,38 +1,94 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Home</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Box</title>
     <link rel="stylesheet" href="homepage.css">
 </head>
-
 <body>
-    <h1>Home</h1>
-    <ul>
-        <li>
-            <a href="first-website/index.html">First Website</a>
-        </li>
+    <main class="page">
+        <!-- 箱盖、开口、正面和侧面共用同一组顶点，让边缘互相对齐。 -->
+        <div class="box-wrap">
+            <p class="small-title">a little box</p>
+            <button class="box-button" type="button" aria-label="Open the box and take out a website" aria-expanded="false">
+                <span class="box-drawing" aria-hidden="true">
+                    <span class="box-inside"></span><span class="box-lid lid-back"></span>
+                    <span class="box-side"></span><span class="box-front"></span>
+                    <span class="box-lid lid-front"></span><span class="box-tape"></span>
+                    <span class="box-sticker">my websites<span>HANDLE WITH CURIOSITY</span></span>
+                </span>
+            </button>
+            <p class="box-hint">click the box. take something out.</p>
+        </div>
 
-        <li>
-            <a href="variation/index.html">Passion 2</a>
-        </li>
-       
-        <li>
-            <a href="part1/index.html">Passion</a>
-        </li>
-        
-        <li>
-            <a href="journals.html">Journal</a>
-        </li>
-
-        <li>
-            <a href="position/index.html">Structure</a>
-        </li>
-
-        <li>
-            <a href="animation/index.html">Animation</a>
-        </li>
-    </ul>
+        <!-- 每个入口仍然是普通链接，但不再有卡片边框、底板和编号。
+             aria-label 和悬停文字提供网站名称，图形本身不重复朗读。 -->
+        <section class="projects" aria-label="Objects taken out of the box">
+            <a class="project-object object-bed" href="first-website/index.html" aria-label="First Website — a bed" tabindex="-1">
+                <!-- 大床现在是透明 PNG。以后只改 src 就能换图，不需要写绘画 CSS。 -->
+                <img class="object-visual object-image" src="home-images/bed.png" alt="" draggable="false">
+                <span class="object-label">First Website ↗</span>
+            </a>
+            <!-- Passion 使用 The Last of Us 原图；Passion 2 使用你提供的 the-last-of-us2.png。
+                 两张都保留完整的竖版海报比例，不加相框。 -->
+            <a class="project-object object-passion" href="part1/index.html" aria-label="Passion" tabindex="-1">
+                <img class="object-visual loose-photo" src="home-images/the-last-of-us-original.jpg" alt="" draggable="false">
+                <span class="object-label">Passion ↗</span>
+            </a>
+            <a class="project-object object-variation" href="variation/index.html" aria-label="Passion 2" tabindex="-1">
+                <img class="object-visual loose-photo" src="home-images/the-last-of-us2.png" alt="" draggable="false">
+                <span class="object-label">Passion 2 ↗</span>
+            </a>
+            <a class="project-object object-journal" href="journals.html" aria-label="Journal — a notebook" tabindex="-1">
+                <!-- 日记本现在是透明 PNG，外观与原版一致，书签保留在图片里。 -->
+                <img class="object-visual object-image journal-image" src="home-images/journal.png" alt="" draggable="false">
+                <span class="object-label">Journal ↗</span>
+            </a>
+            <a class="project-object object-squid" href="position/index.html" aria-label="Structure — a yellow squid" tabindex="-1">
+                <!-- 沿用 Structure 首页原来的黄色鱿鱼，按比例缩小到箱子以内。 -->
+                <span class="object-visual squid-art" aria-hidden="true">
+                    <span class="squid-tentacle tentacle-left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="squid-tentacle tentacle-right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="squid-body"></span>
+                    <span class="squid-fringe"><span></span><span></span><span></span><span></span></span>
+                    <span class="squid-crown"></span>
+                    <span class="squid-mask">
+                        <span class="squid-eye squid-eye-left"><span class="squid-pupil"></span></span>
+                        <span class="squid-eye squid-eye-right"><span class="squid-pupil"></span></span>
+                    </span>
+                    <span class="squid-brow"></span>
+                </span>
+                <span class="object-label">Structure ↗</span>
+            </a>
+            <a class="project-object object-smallfry" href="animation/index.html" aria-label="Animation — a Smallfry" tabindex="-1">
+                <!-- 使用 Animation 中原来的小鲑鱼图片，保持透明背景和原图比例。 -->
+                <img class="object-visual object-image" src="home-images/smallfry.png" alt="" draggable="false">
+                <span class="object-label">Animation ↗</span>
+            </a>
+            <!-- Final 使用漫画的封面原图，点击后进入完整的一页式项目网站。 -->
+            <a class="project-object object-final" href="final/index.html" aria-label="Final Project — Then, Let’s Save the World with the Pen!" tabindex="-1">
+                <img class="object-visual loose-photo" src="final/images/page-12.jpg" alt="" draggable="false">
+                <span class="object-label">Final Project</span>
+            </a>
+        </section>
+        <footer class="page-footer">
+            <button class="reset-button" type="button" hidden>put everything back ↶</button>
+            <p class="status" role="status" aria-live="polite">0 / 7 unpacked</p>
+            <p class="footer-note">take out · move around · explore</p>
+        </footer>
+        <noscript>
+            <nav class="no-script-links" aria-label="All websites">
+                <a href="first-website/index.html">First Website</a><a href="part1/index.html">Passion</a>
+                <a href="variation/index.html">Passion 2</a><a href="journals.html">Journal</a>
+                <a href="position/index.html">Structure</a><a href="animation/index.html">Animation</a>
+                <a href="final/index.html">Final Project</a>
+            </nav>
+        </noscript>
+    </main>
+    <!-- 顺序与课堂相同：jQuery、jQuery UI、自己的代码。 -->
+    <script src="home-vendor/jquery-4.0.0.min.js"></script>
+    <script src="home-vendor/jquery-ui.min.js"></script>
+    <script src="homepage.js"></script>
 </body>
-
 </html>
