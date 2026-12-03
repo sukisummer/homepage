@@ -1,6 +1,6 @@
 // 正常打开首页（包括 #top）时保留开场标题；只有直达后面内容时才跳过。
 var section = window.location.hash;
-if (section === '#comic' || section === '#film' || section === '#idea' || section === '#story') {
+if (section === '#comic' || section === '#film' || section === '#idea' || section === '#story' || section === '#introduction') {
   $('body').addClass('skip-intro');
 }
 
